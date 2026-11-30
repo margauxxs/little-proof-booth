@@ -1,0 +1,12 @@
+V5 TEST NOTES
+=============
+Desktop Chromium (headless, offline synthetic demo photos):
+- 3/4/1-photo Fisheye layouts default to Booth bubble; live simulated preview displayed.
+- Signature four-photo and classic three-photo strip capture flows.
+- All five tested layouts produce 1200 x 1800 JPEG; strip layouts produce single 600 x 1800 downloads.
+- Filter B&W -> Natural restores identical image bytes, retaining unmodified camera captures during editing.
+- Post-capture color and lens changes alter output; GIF frames decode successfully, correct counts.
+- Mocked shareRequest: no upload while editing, automatic upload of final edited image and GIF on Apply, on-screen QR response, no upload when private option chosen. Mock response is not a real QR scan or deployment.
+- JavaScript and Python syntax checks passed.
+
+Not verified: live iPad/Safari camera and printer, actual Netlify function deployment/storage/expiry/QR scanning, template persistence. Localhost navigation was blocked in this environment, so the browser tests used loaded HTML. The existing custom template editor/storage and printer bridge are retained from V4. The synthetic demo images do not demonstrate actual human or room perspective. Lens rim is a simulated design; no extra field of view is available beyond the webcam. A single-shot GIF is a single still frame.
