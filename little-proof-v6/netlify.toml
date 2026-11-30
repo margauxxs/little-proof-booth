@@ -6,7 +6,7 @@
   NODE_VERSION = "22"
 
 [functions]
-  directory = "netlify/fnctions"
+  directory = "netlify/functions"
   
 [[headers]]
   for = "/*"
