@@ -1,0 +1,8 @@
+LITTLE PROOF V4 — test notes
+Desktop Chromium, injected HTML, Demo mode:
+- Orbit / Three: soft fisheye preview, 3 captures, 1200x1800 print, 600x1800 individual strip, 320x320 GIF (3 frames).
+- Orbit / Four: strong fisheye preview, 4 captures, 1200x1800 print, 320x320 GIF (4 frames).
+- Orbit / One: soft fisheye preview, 1 capture, 1200x1800 print, 320x320 GIF (1 frame; still).
+- Existing Signature: standard lens, 4 captures, 1200x1800 print, 320x240 GIF (4 frames).
+- Bright filter, four palette choices, distinct soft/strong lens remaps, and GIF decoding tested.
+- JavaScript and Python syntax checked. No live camera or printer hardware, real iPad Safari performance, online Netlify functions/QR, service worker lifecycle, or custom template persistence retested in V4. Their code is retained from V3 (service worker cache identifier updated). The site is not deployed by this package. Test on hardware before events.

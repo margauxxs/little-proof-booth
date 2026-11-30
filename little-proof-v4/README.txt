@@ -1,0 +1,43 @@
+LITTLE PROOF V4.0 — all-in-one replacement for Studio Booth V1 and V2
+===================================================================
+No need to install earlier versions. Extract this ZIP before use.
+
+QUICK DEMO (no camera or cloud needed)
+1. Open public/index.html in Chrome or Edge on a computer. Settings > Camera source > Demo > Save settings & return. Start session > Little Proof / Signature > choose a color > Continue > select a filter > Start countdown.
+2. Four photos appear in two identical strips. Download the 4x6 JPEG, individual strip or GIF. GIF is a looping sequence of captured poses, not a live-video recording. If local browser storage is blocked, use the HTTPS site to save custom templates.
+
+PUBLISH THE FULL WEBSITE WITH QR SHARING (recommended)
+The ZIP includes Netlify serverless functions, Netlify Blobs storage code and hourly expiry cleanup. A static folder drop alone does not reliably deploy the server functions. Use a Git repository, as below, or Netlify CLI.
+1. Sign in at github.com, create a new PRIVATE repository called little-proof-booth. Do not put any real guest photos, secrets or print_jobs in the repository.
+2. Extract ZIP. Upload the CONTENTS of little-proof-v3 (public folder, netlify folder, package.json, netlify.toml, etc.) to the root of your repository using Add file > Upload files. You can drag the folders from File Explorer. Commit. If GitHub's web uploader doesn't retain directories, use GitHub Desktop instead. Confirm the public/index.html and netlify/functions/share.mjs paths are correct.
+3. On app.netlify.com create/import a project from that repository, or link your existing site under its continuous deployment settings. Build settings: publish directory public, functions directory netlify/functions; build command npm run build. Netlify uses package.json to install dependencies. netlify.toml supplies the paths.
+4. In Netlify project configuration > Environment variables, add LITTLE_PROOF_UPLOAD_PIN with a strong randomly chosen passphrase of at least 12 characters. Make it available to Functions runtime and production deploy. Do NOT enter it in GitHub, HTML source, screenshots, or messages. Redeploy after adding the variable. Netlify hosting/storage/compute usage limits and charges may apply.
+5. Open deployed HTTPS address in Safari on iPad. Settings > Guest QR sharing. Leave Hosted Little Proof URL blank on the hosted site. Enter the same passphrase; tap Test sharing connection. It must say connected. Enable Automatically create QR if desired and save. Guests tick the consent checkbox on layout selection to make QR appear automatically after capture; otherwise they can tap Create/retry QR link on result and confirm.
+6. Scan the on-screen QR with a different phone. It should open a guest page with downloadable 4x6 print, single strip (if applicable), and GIF. The QR is not in the print. Guest phones can use mobile data; booth needs internet to upload. Links are random, unlisted bearer links (not login protected); anyone who has a link can access files before expiration. Access is denied by the server after 24 hours from upload, and an hourly cleanup function removes expired data when scheduled execution succeeds. Downloaded copies cannot be revoked. Keep the booth passphrase and admin controls private. Do not enable automatic uploads without consent.
+
+STATIC-ONLY OPTION (no QR)
+To quickly replace an old drag-and-drop site, deploy only the public folder in your existing Netlify project. This gives all camera, layout, color, template, GIF, download and print features, but not public QR sharing. To enable QR later use the full deployment above. No need to use earlier ZIPs.
+
+IPAD CAMERA
+Connect Pocket 3 via USB-C data cable; choose Webcam mode if shown. Open HTTPS site in Safari, Settings > USB / built-in camera > Detect cameras. Tap each camera button to preview; cover the Pocket 3 lens to identify it. Tap Use this camera, then Save settings & return. Actual iPadOS/Safari support must be verified on your hardware. If IDs are not exposed, allow camera permission, reload Safari, and reconnect. For long sessions use a compatible powered hub. Webcam frames are not native high-resolution stills.
+
+FILTERS AND FRAME COLORS
+Natural, Black & white, Retro film and Bright are independent of Signature paper color. Choose original ivory/sage, classic white, black, soft rose, soft sage or warm beige on layout selection (or set default under Settings). Signature is based on your selected artwork with transparent photo openings. For other built-in layouts the settings palette is used. Uploaded artwork is not automatically recolored: paper color affects transparent areas only; edit the image in Canva for other artwork colors.
+
+CUSTOM CANVA TEMPLATES
+Create 600x1800 px for a single 2x6 strip (duplicated on 4x6) or 1200x1800 px for full 4x6. Settings > Custom photo templates > New blank template or Four-photo strip preset. Choose format, upload PNG/JPG/WebP. Use Background for photos on top; Overlay for photos behind actual transparent cutouts. Drag or resize numbered boxes, or type precise percentages. Assign shot numbers 1–8 (maximum 16 boxes). Save custom template. It appears on Pick a frame. Templates stored locally in this browser via IndexedDB; keep originals backed up. The bundled public/signature.png is a transparent overlay that can also be imported with the four-photo preset.
+
+PRINTING
+Signature outputs two 600x1800 strips on one 1200x1800 JPEG (4x6 nominal). Print photo opens the image share sheet on supported devices; choose Print if offered, or download/save to Photos and print from Photos or Canon SELPHY Photo Layout. Connect CP1500 to same Wi-Fi, select it first, then choose postcard / 4x6 paper if offered. SELPHY postcard media is approximately 100x148 mm, not exactly 4x6; test fit and margins; cut the center after printing. iPad AirPrint paper options come from printer/driver, not the website. Browser fallback uses CSS 4x6 but may show Letter/A4. Epson L3210 needs computer/compatible print server: optional bridge below. No silent printing or automatic paper selection.
+
+OPTIONAL WINDOWS LAPTOP BRIDGE (camera + Epson print files)
+Install Python 3.11/3.12 and Epson driver, plug camera in webcam mode and printer via USB. Run START-WINDOWS.bat, keep terminal open; use non-127.0.0.1 URL printed in terminal on iPad (same trusted Wi-Fi). If wrong camera: Ctrl+C then run py -3 bridge.py --camera 1 in folder. Save to laptop writes finished JPEG in print_jobs; manually print with Epson driver. For QR sharing from bridge, deploy cloud website as above and enter its HTTPS URL and passphrase in Settings. Do not expose local bridge on public internet. The camera bridge uses HTTP on a private network, not HTTPS, and has a random access key. Online QR requires internet independently.
+
+UPDATE / TROUBLESHOOTING
+Refresh existing hosted link or open in Safari with ?v=4. Existing templates/settings on same origin may be retained; check default event name and camera. For a separate new URL, local templates will not migrate. Gallery is in-page memory only; download important files before closing. QR guest access is server-side and persists through booth refresh until expiration.
+
+ORBIT COLLECTION — NEW IN V4
+Choose Orbit / Three (three circular images on a 2x6 strip, duplicated for print), Orbit / Four (four circles on a 4x6 card), or Orbit / One (one big circular image on a 4x6 card). All six built-in frame colors work. All existing designs and uploaded templates remain. Orbit layouts default to Soft fisheye; on the camera screen choose Standard, Soft fisheye, or Strong fisheye, independently of the photo filter. The lens preview shows the digital warp. Standard uses normal perspective; all Orbit layouts clip to circles regardless of lens choice. Fisheye is a centered square crop and radial remap, not a true 180/360-degree capture, and does not recover anything outside the camera view. The effect is applied to saved frames, GIFs and final prints. If you choose fisheye in a rectangular layout, the square image has dark outer corners which may show in that layout. Step back, center your group and use a wide camera view where available. One-shot GIF is a single still frame, not moving video. Print, downloads and optional QR sharing work as before. To replace V3, deploy this full project in the same Netlify site (or just public for static-only features), then refresh on iPad. You can skip V1–V3 completely.
+
+TEST STATUS
+See the V4 test notes included with the package. Physical camera, printer and deployed QR backend require your own end-to-end testing.
