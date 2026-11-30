@@ -1,0 +1,16 @@
+{
+  "name": "little-proof-booth",
+  "private": true,
+  "version": "6.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('Little Proof ready')\""
+  }
+}
